@@ -49,7 +49,6 @@
       background-color: var(--bg-primary);
     }
 
-    /* Reading Progress Bar */
     .progress-bar {
       position: fixed;
       top: 0;
@@ -61,7 +60,6 @@
       transition: width 0.1s ease-out;
     }
 
-    /* Header & Single-Click Visual Blog Navigation Bar */
     header {
       position: sticky;
       top: 0;
@@ -122,7 +120,6 @@
       background-color: var(--bg-subtle);
     }
 
-    /* Single-Click Visual Navigation Strip */
     .visual-nav {
       display: flex;
       align-items: center;
@@ -186,7 +183,6 @@
       text-overflow: ellipsis;
     }
 
-    /* Main Container */
     main {
       flex: 1;
       width: 100%;
@@ -195,7 +191,6 @@
       padding: 3rem 1.5rem 5rem;
     }
 
-    /* Home View: Floating Blog Tabs Grid */
     .home-intro {
       margin-bottom: 2.5rem;
       animation: fadeUp 0.55s ease forwards;
@@ -304,7 +299,6 @@
       gap: 0.6rem;
     }
 
-    /* Single Blog Reader View */
     .article-view {
       max-width: 740px;
       margin: 0 auto;
@@ -422,7 +416,6 @@
       font-size: 0.98rem;
     }
 
-    /* Footer */
     footer {
       border-top: 1px solid var(--border-light);
       background-color: var(--bg-primary);
@@ -480,7 +473,6 @@
       text-transform: uppercase;
     }
 
-    /* Animations */
     @keyframes floatIn {
       from {
         opacity: 0;
@@ -544,7 +536,6 @@
       <div class="footer-left">
         <div class="footer-brand">Monologues of existence</div>
         <div class="social-links">
-          <!-- Replace the href values below with your actual Facebook and Instagram profile URLs -->
           <a
             href="https://facebook.com/"
             target="_blank"
@@ -577,7 +568,6 @@
     </div>
   </footer>
 
-  <!-- Loads your auto-generated blogs from blogs.js -->
   <script src="blogs.js"></script>
 
   <script>
@@ -723,7 +713,6 @@
       allBlogsBtn.addEventListener('click', renderHome);
       window.addEventListener('scroll', updateProgressBar, { passive: true });
 
-      // Support direct links to a specific blog via URL hash
       const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
       if (initialHash && posts.some((p) => p.id === initialHash)) {
         openPost(initialHash);
