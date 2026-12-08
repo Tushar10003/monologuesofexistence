@@ -7,7 +7,6 @@ def parse_blog_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         raw = f.read().strip()
 
-    # Split metadata header from body at the first blank line
     parts = re.split(r"\r?\n\s*\r?\n", raw, maxsplit=1)
     header_lines = parts[0].splitlines()
     body_text = parts[1] if len(parts) > 1 else ""
@@ -26,19 +25,33 @@ def parse_blog_file(filepath):
             if key in meta:
                 meta[key] = val.strip()
 
-    # Convert plain text blocks into clean HTML
     html_blocks = []
     for block in re.split(r"\r?\n\s*\r?\n", body_text.strip()):
         block = block.strip()
         if not block:
             continue
+
+        lines = [line.strip() for line in block.splitlines() if line.strip()]
+
         if block.startswith("## "):
             html_blocks.append(f"<h3>{block[3:].strip()}</h3>")
         elif block.startswith("Image:"):
             img_url = block.split(":", 1)[1].strip()
             html_blocks.append(f'<img src="{img_url}" alt="{meta["title"]}" />')
+        elif block.startswith("Quote:"):
+            quote_text = " ".join(
+                (line.split(":", 1)[1].strip() if idx == 0 and line.startswith("Quote:") else line)
+                for idx, line in enumerate(lines)
+            )
+            html_blocks.append(f"<blockquote>{quote_text}</blockquote>")
+        elif all(line.startswith("> ") for line in lines):
+            quote_text = " ".join(line[2:].strip() for line in lines)
+            html_blocks.append(f"<blockquote>{quote_text}</blockquote>")
+        elif all(line.startswith(("- ", "* ")) for line in lines):
+            items = "".join(f"<li>{line[2:].strip()}</li>" for line in lines)
+            html_blocks.append(f"<ul>{items}</ul>")
         else:
-            paragraph = " ".join(line.strip() for line in block.splitlines())
+            paragraph = " ".join(lines)
             html_blocks.append(f"<p>{paragraph}</p>")
 
     slug = os.path.splitext(os.path.basename(filepath))[0]
