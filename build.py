@@ -3,6 +3,7 @@ import json
 import os
 import re
 
+
 def parse_blog_file(filepath):
     with open(filepath, "r", encoding="utf-8") as f:
         raw = f.read().strip()
@@ -64,6 +65,7 @@ def parse_blog_file(filepath):
         "content": "\n      ".join(html_blocks)
     }
 
+
 def main():
     txt_files = sorted(glob.glob("blogs/*.txt"), reverse=True)
     posts = [parse_blog_file(fp) for fp in txt_files]
@@ -73,6 +75,7 @@ def main():
         f.write(output)
 
     print(f"Built {len(posts)} blog(s) into blogs.js")
+
 
 if __name__ == "__main__":
     main()
