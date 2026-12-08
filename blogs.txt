@@ -1,0 +1,14 @@
+Title: The Quiet Shift in Private Capital Allocation
+Subtitle: Why mid-market private equity is moving away from financial engineering toward operational discipline.
+Date: December 8, 2026
+Cover: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=80
+
+Write your first paragraph normally here without any HTML tags.
+
+Leave a blank line between paragraphs. Every blank line automatically starts a new paragraph on your website.
+
+## Optional Section Heading
+You can add a heading like this, or insert an inline image anywhere by pasting an image link on its own line:
+Image: https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80
+
+Continue writing your closing thoughts here.
