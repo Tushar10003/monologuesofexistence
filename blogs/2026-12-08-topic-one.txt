@@ -1,10 +1,9 @@
 Title: Wrong Degree, Right Career: Why India Needs to Let Us Switch
-
-Subtitle: Your degree shouldn't decide your whole life. Here's why India needs to let people switch fields freely, and why companies and professors must build one trusted learning path that gets us hired.
+Your degree shouldn't decide your whole life. Here's why India needs to let people switch fields freely, and why companies and professors must build one trusted learning path that gets us hired.
 
 Date: December 8, 2026
 
-Cover: https://static.wixstatic.com/media/3b0d21_b70ac6b14b3747cd85f94607cfcf5bc2~mv2.png/v1/fill/w_438,h_291,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/3b0d21_b70ac6b14b3747cd85f94607cfcf5bc2~mv2.png
+Cover: https://cmr.edu.in/wp-content/uploads/2026/01/Alternative-Career-Paths-After-a-Law-Degree.jpg
 
 There is a feeling that many of us can relate to on a Sunday night. We are in bed, browsing and then there comes a small voice that asks – am I really going to spend the next 30 years doing this?
 
@@ -50,10 +49,11 @@ Therefore, people are in a pickle. Although they can study, they don’t know wh
 
 Where companies and professors come in
 
-Create a generic ‘switcher’ curriculum. This should be co-created by employers and academics.
-Be transparent. What is the true role of a data analyst, product manager and risk analyst.
-Use live, practical work. This can then be used in interviews.
-And finally, ensure that there is an evaluation which companies value. As they have been involved in its development, they will feel confident in its value.
+- Create a generic ‘switcher’ curriculum. This should be co-created by employers and academics.
+- Be transparent. What is the true role of a data analyst, product manager and risk analyst.
+- Use live, practical work. This can then be used in interviews.
+- And finally, ensure that there is an evaluation which companies value. As they have been involved in its development, they will feel confident in its value.
+
 Its for sure that teachers and professors are experts at teaching core concepts than any course sellers. Furthermore, employers understand exactly what is required from someone on their first day in post.
 
 Of course, companies will argue and will say “we’re busy, we don’t have time for this”. Yet it is often you who highlights the skills shortage. By doing this, you can grow your own talent pool, instead of fighting over the same few candidates every year.
@@ -64,3 +64,5 @@ Those who eants to switch. Choose one industry. Then speak to two people working
 If you’re a professor. Create a brief bridging or weekend module for people. Again even a modest project is significant.
 
 If you’re a hiring manager. Carefully analyse one's work portfolio this month. Don’t dismiss them purely on the basis of their degree. Ideally, you should also assist and define what “eligible” means for that role.
+
+Quote: "Although its not an easy process, transitioning is often accompanied by fear and can also leave you feeling slower than those who are half your age. However, a poor initial decision should not define someone’s life.” “We all deserve another opportunity. And I believe that if we campaign successfully for this, both businesses and professors will work to create such an option.”[cite: 2]
