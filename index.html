@@ -4,92 +4,484 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Monologues of existence</title>
-
-  <!-- Google Fonts: Newsreader (Editorial Serif) & Inter (Crisp Sans-Serif) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['Newsreader', 'Georgia', 'serif'],
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-          },
-          colors: {
-            ink: '#111111',
-            muted: '#5A5A5A',
-            subtle: '#8E8E8E',
-            hairline: '#EAEAEA',
-            surface: '#FAFAFA',
-          },
-          boxShadow: {
-            'float': '0 10px 30px -10px rgba(0, 0, 0, 0.05), 0 4px 12px -4px rgba(0, 0, 0, 0.03)',
-            'float-hover': '0 22px 44px -12px rgba(0, 0, 0, 0.09), 0 8px 20px -6px rgba(0, 0, 0, 0.04)',
-          }
-        }
-      }
-    };
-  </script>
-
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
   <style>
-    /* Base Pure White Aesthetic */
+    :root {
+      --bg-primary: #ffffff;
+      --bg-card: #ffffff;
+      --bg-subtle: #fafafa;
+      --text-primary: #0a0a0a;
+      --text-secondary: #525252;
+      --text-muted: #8a8a8a;
+      --border-light: #eaeaea;
+      --border-strong: #d4d4d4;
+      --accent-dark: #0b192c;
+      --shadow-float: 0 12px 34px -10px rgba(0, 0, 0, 0.06), 0 4px 12px -4px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 22px 46px -12px rgba(0, 0, 0, 0.11), 0 8px 20px -6px rgba(0, 0, 0, 0.05);
+      --font-serif: 'Newsreader', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html {
       scroll-behavior: smooth;
-      background-color: #FFFFFF;
-      color: #111111;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      background-color: #FFFFFF;
-      margin: 0;
-      padding: 0;
-      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-primary);
     }
 
-    /* Hide scrollbar on horizontal visual nav while maintaining touch/wheel scroll */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-.article-body blockquote {
-  border-left: 3px solid #0b192c;
-  padding-left: 1.25rem;
-  margin: 1.75rem 0;
-  font-style: italic;
-  color: #111111;
-  line-height: 1.65;
-}
-.article-body ul {
-  list-style-type: disc;
-  padding-left: 1.5rem;
-  margin: 1.25rem 0;
-}
-
-.article-body li {
-  margin-bottom: 0.5rem;
-}
-    /* Subtle ambient floating animation for home cards */
-    @keyframes gentleFloat {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-4px);
-      }
+    /* Reading Progress Bar */
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background-color: var(--text-primary);
+      z-index: 1000;
+      transition: width 0.1s ease-out;
     }
 
-    /* Staggered card entrance animation */
-    @keyframes fadeSlideUp {
+    /* Header & Single-Click Visual Blog Navigation Bar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.35rem 1.5rem 1rem;
+    }
+
+    .site-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .site-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .site-title:hover {
+      opacity: 0.72;
+    }
+
+    .home-link-btn {
+      background: none;
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      padding: 0.35rem 0.9rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .home-link-btn:hover,
+    .home-link-btn.active {
+      border-color: var(--text-primary);
+      color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Single-Click Visual Navigation Strip */
+    .visual-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      overflow-x: auto;
+      padding-bottom: 0.35rem;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
+    }
+
+    .visual-nav::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .visual-nav::-webkit-scrollbar-thumb {
+      background: var(--border-strong);
+      border-radius: 4px;
+    }
+
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex: 0 0 auto;
+      max-width: 270px;
+      padding: 0.4rem 0.75rem 0.4rem 0.4rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 999px;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 6px 16px -6px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-pill.active {
+      border-color: var(--text-primary);
+      background-color: var(--bg-subtle);
+    }
+
+    .nav-pill-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      background-color: #f0f0f0;
+    }
+
+    .nav-pill-title {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+    }
+
+    /* Home View: Floating Blog Tabs Grid */
+    .home-intro {
+      margin-bottom: 2.5rem;
+      animation: fadeUp 0.55s ease forwards;
+    }
+
+    .home-label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .blogs-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 2rem;
+    }
+
+    .blog-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      box-shadow: var(--shadow-float);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease;
+      opacity: 0;
+      animation: floatIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--border-strong);
+    }
+
+    .blog-card-cover-wrap {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: #f5f5f5;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .blog-card-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blog-card:hover .blog-card-cover {
+      transform: scale(1.04);
+    }
+
+    .blog-card-body {
+      padding: 1.5rem 1.6rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-card-date {
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .blog-card-title {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 500;
+      line-height: 1.28;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      margin-bottom: 0.65rem;
+    }
+
+    .blog-card-subtitle {
+      font-size: 0.93rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 1.4rem;
+      flex: 1;
+    }
+
+    .blog-card-cta {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: gap 0.2s ease;
+    }
+
+    .blog-card:hover .blog-card-cta {
+      gap: 0.6rem;
+    }
+
+    /* Single Blog Reader View */
+    .article-view {
+      max-width: 740px;
+      margin: 0 auto;
+      animation: fadeUp 0.45s ease forwards;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-bottom: 2rem;
+      padding: 0.3rem 0;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-btn:hover {
+      color: var(--text-primary);
+      transform: translateX(-3px);
+    }
+
+    .article-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .article-title {
+      font-family: var(--font-serif);
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      font-weight: 500;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .article-subtitle {
+      font-size: clamp(1.05rem, 1.8vw, 1.22rem);
+      font-weight: 400;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+
+    .article-cover {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border-light);
+      margin-bottom: 2.5rem;
+    }
+
+    .article-body {
+      font-family: var(--font-serif);
+      font-size: 1.18rem;
+      line-height: 1.82;
+      color: #171717;
+    }
+
+    .article-body p {
+      margin-bottom: 1.5rem;
+    }
+
+    .article-body h3 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin: 2.25rem 0 0.85rem;
+    }
+
+    .article-body img {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border-light);
+      margin: 2rem 0;
+    }
+
+    .article-body blockquote {
+      border-left: 3px solid var(--accent-dark);
+      padding-left: 1.25rem;
+      margin: 1.85rem 0;
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: #111111;
+      line-height: 1.68;
+    }
+
+    .article-body ul {
+      list-style-type: disc;
+      padding-left: 1.5rem;
+      margin: 1.35rem 0 1.65rem;
+    }
+
+    .article-body li {
+      margin-bottom: 0.55rem;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-light);
+      background-color: var(--bg-primary);
+      padding: 2.25rem 1.5rem;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .footer-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.65rem;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .social-links {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .social-link {
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: color 0.2s ease, transform 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: var(--text-primary);
+      transform: translateY(-2px);
+    }
+
+    .footer-right {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    /* Animations */
+    @keyframes floatIn {
       from {
         opacity: 0;
         transform: translateY(18px);
@@ -100,692 +492,245 @@
       }
     }
 
-    .animate-card-enter {
-      opacity: 0;
-      animation: fadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .floating-tab {
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                  box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
-                  border-color 0.35s ease;
-    }
-
-    .floating-tab:hover {
-      transform: translateY(-6px);
-      border-color: #D0D0D0;
-    }
-
-    /* Reader view smooth fade */
-    .view-transition {
-      animation: fadeSlideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    /* Editorial typography rules for blog body */
-    .blog-prose p {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.25rem;
-      line-height: 1.82;
-      color: #1A1A1A;
-      margin-bottom: 1.65rem;
-      font-weight: 400;
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     @media (max-width: 640px) {
-      .blog-prose p {
-        font-size: 1.125rem;
-        line-height: 1.75;
+      .header-inner {
+        padding: 1.1rem 1rem 0.85rem;
       }
-    }
 
-    .blog-prose h2 {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: 1.75rem;
-      line-height: 1.3;
-      color: #111111;
-      font-weight: 500;
-      margin-top: 2.75rem;
-      margin-bottom: 1.15rem;
-      letter-spacing: -0.015em;
-    }
+      main {
+        padding: 2rem 1rem 3.5rem;
+      }
 
-    .blog-prose blockquote {
-      border-left: 2px solid #111111;
-      padding-left: 1.5rem;
-      margin: 2.25rem 0;
-      font-family: 'Newsreader', Georgia, serif;
-      font-style: italic;
-      font-size: 1.4rem;
-      line-height: 1.6;
-      color: #262626;
-    }
+      .blogs-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
 
-    .blog-prose figure {
-      margin: 2.5rem 0;
-    }
-
-    .blog-prose figure img {
-      width: 100%;
-      border-radius: 12px;
-      border: 1px solid #EAEAEA;
-    }
-
-    .blog-prose figcaption {
-      font-family: 'Inter', sans-serif;
-      font-size: 0.8125rem;
-      color: #737373;
-      margin-top: 0.75rem;
-      text-align: center;
-    }
-
-    /* Reading progress indicator */
-    #reading-progress {
-      transform-origin: 0 50%;
-      transform: scaleX(0);
-      transition: transform 0.1s linear;
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
-<body class="bg-white text-ink selection:bg-ink selection:text-white min-h-screen flex flex-col">
+<body>
+  <div class="progress-bar" id="progressBar"></div>
 
-  <!-- Top Reading Progress Line (Active when reading a blog) -->
-  <div class="fixed top-0 left-0 right-0 h-[2px] bg-transparent z-50 pointer-events-none">
-    <div id="reading-progress" class="h-full bg-ink w-full"></div>
-  </div>
-
-  <!-- =====================================================================
-       HEADER & SINGLE-CLICK VISUAL NAVIGATION BAR
-       ===================================================================== -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-hairline">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      <!-- Top Masthead Row (No logo, no edition banners, pure typography) -->
-      <div class="flex items-center justify-between py-4 sm:py-5 border-b border-hairline/70">
-        <button
-          id="masthead-home-btn"
-          onclick="navigateToHome()"
-          class="text-left group focus:outline-none"
-          aria-label="Monologues of existence Home"
-        >
-          <span class="font-serif text-2xl sm:text-3xl tracking-tight font-medium text-ink group-hover:opacity-75 transition-opacity">
-            Monologues of existence
-          </span>
-        </button>
-
-        <div class="flex items-center gap-3 sm:gap-5">
-          <span id="blog-counter" class="hidden sm:inline-block font-sans text-xs tracking-wide text-subtle">
-            4 Blogs
-          </span>
-          <button
-            id="nav-all-blogs-btn"
-            onclick="navigateToHome()"
-            class="font-sans text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full border border-hairline bg-white text-ink hover:border-ink transition-colors duration-200"
-          >
-            All Blogs
-          </button>
-        </div>
+  <header>
+    <div class="header-inner">
+      <div class="site-title-row">
+        <a class="site-title" id="siteTitleBtn">Monologues of existence</a>
+        <button class="home-link-btn active" id="allBlogsBtn">All Blogs</button>
       </div>
-
-      <!-- Visual Single-Click Blog Navigation Strip -->
-      <nav aria-label="Direct blog navigation" class="py-3">
-        <div
-          id="visual-nav-strip"
-          class="flex items-center gap-3 overflow-x-auto no-scrollbar pb-0.5"
-        >
-          <!-- Dynamically populated single-click blog tabs with cover thumbnails & titles -->
-        </div>
-      </nav>
+      <nav class="visual-nav" id="visualNav" aria-label="Blog navigation"></nav>
     </div>
   </header>
 
-  <!-- =====================================================================
-       MAIN CONTENT AREA (Switches cleanly between Home Grid & Blog Reader)
-       ===================================================================== -->
-  <main id="app-root" class="flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
-    <!-- Rendered via JavaScript -->
-  </main>
+  <main id="appContainer"></main>
 
-  <!-- =====================================================================
-       MINIMALIST FOOTER
-       ===================================================================== -->
-  <footer class="border-t border-hairline bg-white mt-16">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center sm:items-center justify-between gap-6">
-      <!-- Left Column: Site Name & Social Media Handles -->
-      <div class="flex flex-col items-center sm:items-start gap-3">
-        <p class="font-serif text-base text-ink">Monologues of existence</p>
-
-        <!-- Social Media Links: Replace the href URLs below with your Facebook & Instagram profile links -->
-        <div class="flex items-center gap-4">
-          <!-- Facebook Handle Link -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-left">
+        <div class="footer-brand">Monologues of existence</div>
+        <div class="social-links">
+          <!-- Replace the href values below with your actual Facebook and Instagram profile URLs -->
           <a
-            href="https://facebook.com/your-handle"
+            href="https://facebook.com/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Follow Monologues of existence on Facebook"
+            class="social-link"
+            aria-label="Facebook"
             title="Facebook"
-            class="text-muted hover:text-ink transition-colors duration-200"
           >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/>
             </svg>
           </a>
-
-          <!-- Instagram Handle Link -->
           <a
-            href="https://instagram.com/your-handle"
+            href="https://instagram.com/"
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Follow Monologues of existence on Instagram"
+            class="social-link"
+            aria-label="Instagram"
             title="Instagram"
-            class="text-muted hover:text-ink transition-colors duration-200"
           >
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
             </svg>
           </a>
         </div>
       </div>
-
-      <!-- Right Column: Copyright Notice -->
-      <p class="font-sans text-[11px] tracking-[0.12em] uppercase text-subtle text-center sm:text-right">
+      <div class="footer-right">
         &copy; 2026 MONOLOGUES OF EXISTENCE &bull; ALL RIGHTS RESERVED
-      </p>
+      </div>
     </div>
   </footer>
 
-  <!-- =====================================================================
-       BLOG DATA ARCHITECTURE (blogs.js equivalent)
-       =====================================================================
-       HOW TO USE IN GITHUB:
-       1. Create a file named `blogs.js` in your GitHub repository alongside `index.html`.
-       2. Cut the `window.BLOG_POSTS = [ ... ];` block below and paste it into `blogs.js`.
-       3. Replace this inline <script> with: <script src="blogs.js"></script>
-       4. Whenever you want to publish or edit a blog, open ONLY `blogs.js` on GitHub,
-          paste your new blog object at the top of the list, and commit!
+  <!-- Loads your auto-generated blogs from blogs.js -->
+  <script src="blogs.js"></script>
 
-       OPTIONAL PYTHON WORKFLOW (`build.py` for GitHub):
-       If you prefer writing blogs in Markdown/text files and running Python locally or
-       via GitHub Actions, save this Python script as `build.py` in your repo:
-
-       ```python
-       # build.py - Converts raw text/markdown files in /posts into blogs.js
-       import json, glob, os
-
-       posts = []
-       for filepath in sorted(glob.glob("posts/*.txt"), reverse=True):
-           with open(filepath, "r", encoding="utf-8") as f:
-               lines = f.read().splitlines()
-           # Expected header lines in each .txt file:
-           # Line 1: Title | Line 2: Subtitle | Line 3: Date | Line 4: Cover URL | Line 5+: Body
-           title = lines[0].replace("Title:", "").strip()
-           subtitle = lines[1].replace("Subtitle:", "").strip()
-           date = lines[2].replace("Date:", "").strip()
-           cover = lines[3].replace("Cover:", "").strip()
-           paragraphs = [f"<p>{p.strip()}</p>" for p in "\n".join(lines[4:]).split("\n\n") if p.strip()]
-           posts.append({
-               "id": os.path.splitext(os.path.basename(filepath))[0],
-               "title": title,
-               "subtitle": subtitle,
-               "publishedDate": date,
-               "coverImage": cover,
-               "content": "\n".join(paragraphs)
-           })
-
-       with open("blogs.js", "w", encoding="utf-8") as out:
-           out.write("window.BLOG_POSTS = " + json.dumps(posts, indent=2) + ";\n")
-       print(f"Generated blogs.js with {len(posts)} blogs.")
-       ```
-       ===================================================================== -->
-  <script id="blogs-data-source">
-    window.BLOG_POSTS = [
-      {
-        id: "the-quiet-consolidation-of-private-credit",
-        title: "The Quiet Consolidation of Private Credit and Shadow Balance Sheets",
-        subtitle: "As traditional commercial banks retreat behind stricter capital adequacy ratios, private asset managers are becoming the de facto lenders to mid-market enterprise.",
-        publishedDate: "December 4, 2026",
-        coverImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1400&q=85",
-        content: `
-          <p>For decades, the architecture of corporate borrowing followed a predictable script. Mid-sized industrial firms, regional logistics operators, and private software businesses walked into commercial banks, negotiated revolving credit facilities, and accepted covenants dictated by regulated balance sheets. Over the last thirty-six months, that architecture has been quietly dismantled.</p>
-
-          <p>Higher baseline interest rates combined with post-crisis regulatory capital rules have made traditional corporate lending structurally expensive for deposit-taking institutions. Into that vacuum stepped private credit funds—armed with permanent institutional capital, pension commitments, and insurance float.</p>
-
-          <h2>Speed as a Competitive Moat</h2>
-
-          <p>When a private company seeks $250 million to acquire a competitor or refinance maturing debt, certainty of execution matters far more than a fifty-basis-point savings in annual yield. Syndicated bank loans require weeks of roadshows, ratings agency reviews, and market-flex clauses that leave borrowers exposed to sudden macroeconomic headlines.</p>
-
-          <blockquote>"In modern corporate finance, liquidity is no longer priced merely by the cost of capital—it is priced by the speed and bilateral certainty of the counterparty."</blockquote>
-
-          <p>Direct lenders underwrite the entire facility behind closed doors in ten days. There is no syndication desk worrying about secondary market appetite. For founders and private equity sponsors, that bilateral relationship eliminates execution risk during volatile quarters.</p>
-
-          <figure>
-            <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=80" alt="Financial ledger and corporate valuation analysis" onerror="this.src='https://placehold.co/1200x600/FAFAFA/111111?text=Capital+Allocation+Analysis'" />
-            <figcaption>Bilateral underwriting has steadily replaced syndicated debt across middle-market buyouts.</figcaption>
-          </figure>
-
-          <h2>The Unpriced Illiquidity Question</h2>
-
-          <p>Yet every structural shift in finance carries its own latent fragility. Because private credit loans rarely trade on public exchanges, they are marked to model rather than marked to market. Volatility disappears from quarterly investor statements, creating an optical illusion of stability even when underlying corporate cash flows tighten.</p>
-
-          <p>The true test of this shadow banking ecosystem will not occur during an expansion, nor even during a mild rate plateau. It will arrive when an industrial downturn forces widespread covenant amendments—revealing whether direct lenders act as patient long-term partners or aggressive equity-seizing operators.</p>
-        `
-      },
-      {
-        id: "why-mid-sized-companies-outperform-conglomerates",
-        title: "Why Focused Mid-Sized Companies Outperform Bloated Conglomerates",
-        subtitle: "Internal bureaucracy is a silent tax on return on invested capital. How founder-led enterprises preserve operational velocity at scale.",
-        publishedDate: "November 21, 2026",
-        coverImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1400&q=85",
-        content: `
-          <p>Examine the decade-long equity performance of almost any sprawling corporate conglomerate and a consistent pattern emerges: initial dominance built on distribution advantages gradually erodes into margin stagnation and defensive acquisitions.</p>
-
-          <p>The culprit is rarely a lack of capital or market intelligence. It is organizational entropy. Once an enterprise crosses twenty thousand employees, internal coordination begins consuming more executive energy than external competition.</p>
-
-          <h2>The Mathematics of Organizational Drag</h2>
-
-          <p>In a focused enterprise of four hundred people, the distance between a customer complaint and a product modification is measured in hours. In a multi-layered corporation, that same signal must survive regional managers, compliance committees, quarterly budget freezes, and cross-departmental alignment meetings.</p>
-
-          <blockquote>"Every layer of middle management added to reduce operational risk simultaneously reduces the organization's capacity to seize asymmetric opportunities."</blockquote>
-
-          <p>Private companies that resist bureaucratic bloat treat headcount as a last resort rather than a status symbol. They measure revenue per employee relentlessly and push profit-and-loss accountability down to small, autonomous operating units.</p>
-
-          <h2>Capital Discipline Over Empire Building</h2>
-
-          <p>Publicly traded executives often face subtle incentives to grow top-line revenue regardless of incremental return on capital—larger companies command higher executive compensation packages and greater media visibility. By contrast, disciplined private operators focus on free cash flow conversion and moat durability, refusing to subsidize failing divisions with profits harvested from healthy ones.</p>
-        `
-      },
-      {
-        id: "industrial-policy-and-the-new-geopolitics-of-supply-chains",
-        title: "Industrial Policy and the New Geopolitics of Supply Chains",
-        subtitle: "Efficiency is no longer the primary objective of global trade. Sovereign resilience, tariffs, and state-backed capital are redrawing corporate strategy.",
-        publishedDate: "November 08, 2026",
-        coverImage: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?auto=format&fit=crop&w=1400&q=85",
-        content: `
-          <p>For thirty years following the Cold War, multinational corporations optimized supply chains around a single variable: unit cost minimization. Just-in-time inventory systems stretched across oceans, concentrating semiconductor fabrication, active pharmaceutical ingredients, and rare-earth refining in hyper-specialized geographic clusters.</p>
-
-          <p>Today, boardroom conversations look markedly different. Geopolitical friction, export controls, and sovereign industrial subsidies have forced chief executives to price political tail risk directly into capital expenditure models.</p>
-
-          <h2>From Just-in-Time to Just-in-Case</h2>
-
-          <p>Reshoring and near-shoring are no longer political talking points; they are line items on corporate balance sheets. Governments across North America, Europe, and Asia are deploying hundreds of billions in tax credits, sovereign loan guarantees, and targeted tariffs to anchor critical manufacturing within friendly borders.</p>
-
-          <blockquote>"When states begin treating supply chains as instruments of national security, pure free-market cost optimization becomes a fiduciary liability."</blockquote>
-
-          <p>For private entrepreneurs and infrastructure investors, this shift creates generational demand in domestic grid equipment, automated warehousing, specialty chemicals, and regional logistics corridors.</p>
-        `
-      },
-      {
-        id: "the-changing-economics-of-white-collar-work",
-        title: "The Changing Economics of White-Collar Work and Leverage",
-        subtitle: "As software automates routine cognitive labor, corporate hiring is shifting from large generalist cohorts to high-agency specialists.",
-        publishedDate: "October 24, 2026",
-        coverImage: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1400&q=85",
-        content: `
-          <p>The traditional corporate career ladder relied on an implicit bargain: companies hired large cohorts of junior analysts, associates, and coordinators to perform standardized research, formatting, and synthesis, training them over five years before promoting a fraction into decision-making roles.</p>
-
-          <p>That apprenticeship model is undergoing structural compression. Modern analytical tools now execute first-draft financial modeling, legal discovery, market mapping, and code generation at near-zero marginal cost.</p>
-
-          <h2>The Premium on Judgment and Domain Taste</h2>
-
-          <p>When execution becomes abundant, judgment becomes scarce. Private firms are trimming bloated administrative layers and concentrating compensation budgets on smaller teams capable of framing the right business problems, verifying complex outputs, and taking direct ownership of commercial outcomes.</p>
-
-          <blockquote>"In an era of automated synthesis, career durability belongs to those who understand unit economics, human psychology, and real-world operational constraints."</blockquote>
-
-          <p>For builders and job seekers alike, the lesson is unmistakable: credentialism is losing pricing power to demonstrated proof of work. Small, lean businesses built around specialized workflow software and high-trust advisory services can now achieve margins that once required ten times the payroll.</p>
-        `
-      }
-    ];
-  </script>
-
-  <!-- =====================================================================
-       APPLICATION LOGIC (Routing, Animations, Visual Nav & Reader View)
-       ===================================================================== -->
   <script>
-    // Application state
-    const state = {
-      currentView: 'home', // 'home' or 'post'
-      activePostId: null
-    };
+    (function () {
+      const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+      const visualNav = document.getElementById('visualNav');
+      const appContainer = document.getElementById('appContainer');
+      const siteTitleBtn = document.getElementById('siteTitleBtn');
+      const allBlogsBtn = document.getElementById('allBlogsBtn');
+      const progressBar = document.getElementById('progressBar');
 
-    const posts = Array.isArray(window.BLOG_POSTS) ? window.BLOG_POSTS : [];
+      let activePostId = null;
 
-    /**
-     * Escape HTML safely for text nodes
-     */
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    /**
-     * Render the single-click visual navigation bar featuring cover thumbnail + blog title
-     */
-    function renderVisualNav() {
-      const navContainer = document.getElementById('visual-nav-strip');
-      const counterEl = document.getElementById('blog-counter');
-      const allBlogsBtn = document.getElementById('nav-all-blogs-btn');
-
-      if (counterEl) {
-        counterEl.textContent = `${posts.length} ${posts.length === 1 ? 'Blog' : 'Blogs'}`;
+      function renderVisualNav() {
+        visualNav.innerHTML = '';
+        posts.forEach((post) => {
+          const btn = document.createElement('button');
+          btn.className = 'nav-pill' + (activePostId === post.id ? ' active' : '');
+          btn.type = 'button';
+          btn.title = post.title;
+          btn.innerHTML = `
+            <img class="nav-pill-thumb" src="${post.coverImage || ''}" alt="${escapeHtml(post.title)}" loading="lazy" />
+            <span class="nav-pill-title">${escapeHtml(post.title)}</span>
+          `;
+          btn.addEventListener('click', () => openPost(post.id));
+          visualNav.appendChild(btn);
+        });
       }
 
-      if (allBlogsBtn) {
-        if (state.currentView === 'home') {
-          allBlogsBtn.className = 'font-sans text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full border border-ink bg-ink text-white transition-colors duration-200';
-        } else {
-          allBlogsBtn.className = 'font-sans text-xs sm:text-sm font-medium px-3.5 py-2 rounded-full border border-hairline bg-white text-ink hover:border-ink transition-colors duration-200';
-        }
-      }
+      function renderHome() {
+        activePostId = null;
+        allBlogsBtn.classList.add('active');
+        renderVisualNav();
+        updateHash('');
 
-      if (!navContainer) return;
-
-      navContainer.innerHTML = posts.map((post) => {
-        const isActive = state.currentView === 'post' && state.activePostId === post.id;
-        return `
-          <button
-            onclick="openBlog('${escapeHTML(post.id)}')"
-            data-nav-id="${escapeHTML(post.id)}"
-            class="group flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-full border text-left shrink-0 transition-all duration-200 focus:outline-none ${
-              isActive
-                ? 'border-ink bg-surface shadow-sm'
-                : 'border-hairline bg-white hover:border-neutral-400 hover:bg-surface/60'
-            }"
-            title="Read: ${escapeHTML(post.title)}"
-          >
-            <img
-              src="${escapeHTML(post.coverImage)}"
-              alt=""
-              loading="lazy"
-              onerror="this.src='https://placehold.co/80x80/FAFAFA/111111?text=B'"
-              class="w-7 h-7 rounded-full object-cover border border-hairline shrink-0 transition-transform duration-300 group-hover:scale-105"
-            />
-            <span class="font-sans text-xs font-medium max-w-[170px] sm:max-w-[210px] truncate ${
-              isActive ? 'text-ink' : 'text-neutral-700 group-hover:text-ink'
-            }">
-              ${escapeHTML(post.title)}
-            </span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    /**
-     * Render the Home Page with floating blog tabs on a crisp white canvas
-     */
-    function renderHome() {
-      const root = document.getElementById('app-root');
-      if (!root) return;
-
-      // Reset progress bar on home
-      const progressBar = document.getElementById('reading-progress');
-      if (progressBar) progressBar.style.transform = 'scaleX(0)';
-
-      if (posts.length === 0) {
-        root.innerHTML = `
-          <div class="py-24 text-center">
-            <p class="font-serif text-2xl text-ink mb-2">No blogs published yet.</p>
-            <p class="font-sans text-sm text-muted">Add your first blog entry to blogs.js to display it here.</p>
-          </div>
-        `;
-        return;
-      }
-
-      const cardsHTML = posts.map((post, index) => {
-        const delayMs = index * 90;
-        return `
-          <article
-            onclick="openBlog('${escapeHTML(post.id)}')"
-            style="animation-delay: ${delayMs}ms;"
-            class="animate-card-enter floating-tab group cursor-pointer bg-white border border-hairline rounded-2xl overflow-hidden shadow-float hover:shadow-float-hover flex flex-col justify-between"
-          >
-            <div>
-              <!-- Cover Picture Container -->
-              <div class="relative aspect-[16/10] w-full overflow-hidden bg-surface border-b border-hairline">
-                <img
-                  src="${escapeHTML(post.coverImage)}"
-                  alt="${escapeHTML(post.title)}"
-                  loading="lazy"
-                  onerror="this.src='https://placehold.co/1200x750/FAFAFA/111111?text=Monologues+of+existence'"
-                  class="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                />
-              </div>
-
-              <!-- Editorial Metadata & Copy -->
-              <div class="p-6 sm:p-8">
-                <time class="block font-sans text-xs tracking-wider uppercase text-subtle mb-3">
-                  ${escapeHTML(post.publishedDate)}
-                </time>
-
-                <h2 class="font-serif text-2xl sm:text-[1.7rem] leading-[1.24] font-medium text-ink tracking-tight mb-3 group-hover:text-neutral-700 transition-colors">
-                  ${escapeHTML(post.title)}
-                </h2>
-
-                <p class="font-sans text-sm sm:text-[0.95rem] leading-relaxed text-muted line-clamp-3">
-                  ${escapeHTML(post.subtitle)}
-                </p>
-              </div>
+        if (!posts.length) {
+          appContainer.innerHTML = `
+            <div class="empty-state">
+              No blogs published yet. Add a <code>.txt</code> file inside the <code>blogs/</code> folder on GitHub to publish your first blog.
             </div>
+          `;
+          return;
+        }
 
-            <!-- Subtle Interactive Footer Prompt -->
-            <div class="px-6 sm:px-8 pb-6 pt-2 flex items-center justify-between">
-              <span class="inline-flex items-center gap-2 font-sans text-xs font-medium text-ink group-hover:translate-x-1 transition-transform duration-300">
-                Read blog
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </span>
+        const cardsHtml = posts
+          .map(
+            (post, index) => `
+              <article class="blog-card" data-id="${escapeHtml(post.id)}" style="animation-delay: ${index * 0.07}s">
+                ${
+                  post.coverImage
+                    ? `<div class="blog-card-cover-wrap">
+                        <img class="blog-card-cover" src="${post.coverImage}" alt="${escapeHtml(post.title)}" loading="lazy" />
+                      </div>`
+                    : ''
+                }
+                <div class="blog-card-body">
+                  <div class="blog-card-date">${escapeHtml(post.date || '')}</div>
+                  <h2 class="blog-card-title">${escapeHtml(post.title)}</h2>
+                  <p class="blog-card-subtitle">${escapeHtml(post.subtitle || '')}</p>
+                  <span class="blog-card-cta">Read blog &rarr;</span>
+                </div>
+              </article>
+            `
+          )
+          .join('');
+
+        appContainer.innerHTML = `
+          <section class="home-intro">
+            <span class="home-label">Published Blogs (${posts.length})</span>
+          </section>
+          <section class="blogs-grid">
+            ${cardsHtml}
+          </section>
+        `;
+
+        document.querySelectorAll('.blog-card').forEach((card) => {
+          card.addEventListener('click', () => {
+            openPost(card.getAttribute('data-id'));
+          });
+        });
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function openPost(id) {
+        const post = posts.find((item) => item.id === id);
+        if (!post) {
+          renderHome();
+          return;
+        }
+
+        activePostId = post.id;
+        allBlogsBtn.classList.remove('active');
+        renderVisualNav();
+        updateHash(post.id);
+
+        appContainer.innerHTML = `
+          <article class="article-view">
+            <button type="button" class="back-btn" id="backToHomeBtn">&larr; Back to all blogs</button>
+            <div class="article-date">${escapeHtml(post.date || '')}</div>
+            <h1 class="article-title">${escapeHtml(post.title)}</h1>
+            ${post.subtitle ? `<p class="article-subtitle">${escapeHtml(post.subtitle)}</p>` : ''}
+            ${
+              post.coverImage
+                ? `<img class="article-cover" src="${post.coverImage}" alt="${escapeHtml(post.title)}" />`
+                : ''
+            }
+            <div class="article-body">
+              ${post.content || ''}
             </div>
           </article>
         `;
-      }).join('');
 
-      root.innerHTML = `
-        <section class="view-transition">
-          <!-- Minimalist Editorial Intro -->
-          <div class="max-w-2xl mb-10 sm:mb-14">
-            <p class="font-serif text-xl sm:text-2xl text-neutral-700 leading-relaxed font-normal">
-              Notes and analyses on markets, business ideas, corporate strategy, capital allocation, and political economy.
-            </p>
-          </div>
-
-          <!-- Floating Blog Tabs Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-9">
-            ${cardsHTML}
-          </div>
-        </section>
-      `;
-    }
-
-    /**
-     * Render the Full Blog Reader View (Title, Subtitle, Published Date, Cover Image, Content)
-     */
-    function renderPost(postId) {
-      const root = document.getElementById('app-root');
-      const postIndex = posts.findIndex((p) => p.id === postId);
-
-      if (postIndex === -1) {
-        navigateToHome();
-        return;
+        document.getElementById('backToHomeBtn').addEventListener('click', renderHome);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      const post = posts[postIndex];
-      const prevPost = postIndex > 0 ? posts[postIndex - 1] : null;
-      const nextPost = postIndex < posts.length - 1 ? posts[postIndex + 1] : null;
-
-      root.innerHTML = `
-        <article class="view-transition max-w-3xl mx-auto">
-          <!-- Back Navigation -->
-          <div class="mb-8 sm:mb-10">
-            <button
-              onclick="navigateToHome()"
-              class="inline-flex items-center gap-2 font-sans text-xs sm:text-sm font-medium text-muted hover:text-ink transition-colors group"
-            >
-              <svg class="w-4 h-4 transition-transform duration-200 group-hover:-translate-x-1" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16l-4-4m0 0l4-4m-4 4h18" />
-              </svg>
-              Back to all blogs
-            </button>
-          </div>
-
-          <!-- Professional Blog Header Section -->
-          <header class="mb-8 sm:mb-10">
-            <div class="flex items-center gap-3 mb-4">
-              <time class="font-sans text-xs sm:text-sm tracking-wider uppercase text-subtle">
-                Published ${escapeHTML(post.publishedDate)}
-              </time>
-            </div>
-
-            <h1 class="font-serif text-3xl sm:text-5xl leading-[1.15] font-medium text-ink tracking-tight mb-5">
-              ${escapeHTML(post.title)}
-            </h1>
-
-            <p class="font-sans text-base sm:text-xl leading-relaxed text-muted font-light">
-              ${escapeHTML(post.subtitle)}
-            </p>
-          </header>
-
-          <!-- Featured Cover Image -->
-          <div class="mb-10 sm:mb-12 rounded-2xl overflow-hidden border border-hairline shadow-float bg-surface">
-            <img
-              src="${escapeHTML(post.coverImage)}"
-              alt="${escapeHTML(post.title)}"
-              onerror="this.src='https://placehold.co/1400x800/FAFAFA/111111?text=Monologues+of+existence'"
-              class="w-full max-h-[520px] object-cover"
-            />
-          </div>
-
-          <!-- Main Editorial Body -->
-          <div class="blog-prose">
-            ${post.content}
-          </div>
-
-          <!-- Bottom Divider & Sequential Blog Navigation -->
-          <div class="mt-16 pt-8 border-t border-hairline">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              ${
-                prevPost
-                  ? `
-                <button
-                  onclick="openBlog('${escapeHTML(prevPost.id)}')"
-                  class="p-5 rounded-2xl border border-hairline hover:border-neutral-400 bg-white hover:bg-surface/50 text-left transition-all group"
-                >
-                  <span class="block font-sans text-xs uppercase tracking-wider text-subtle mb-1.5">Previous Blog</span>
-                  <span class="font-serif text-lg text-ink group-hover:underline line-clamp-1">${escapeHTML(prevPost.title)}</span>
-                </button>
-              `
-                  : `<div></div>`
-              }
-
-              ${
-                nextPost
-                  ? `
-                <button
-                  onclick="openBlog('${escapeHTML(nextPost.id)}')"
-                  class="p-5 rounded-2xl border border-hairline hover:border-neutral-400 bg-white hover:bg-surface/50 text-left sm:text-right transition-all group"
-                >
-                  <span class="block font-sans text-xs uppercase tracking-wider text-subtle mb-1.5">Next Blog</span>
-                  <span class="font-serif text-lg text-ink group-hover:underline line-clamp-1">${escapeHTML(nextPost.title)}</span>
-                </button>
-              `
-                  : `<div></div>`
-              }
-            </div>
-          </div>
-        </article>
-      `;
-
-      // Scroll active pill into view in the horizontal nav bar
-      const activePill = document.querySelector(`[data-nav-id="${postId}"]`);
-      if (activePill) {
-        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
-
-    /**
-     * Navigate to a specific blog with a single click
-     */
-    function openBlog(postId, updateHash = true) {
-      state.currentView = 'post';
-      state.activePostId = postId;
-
-      if (updateHash) {
-        try {
-          window.history.pushState({ postId }, '', `#blog/${encodeURIComponent(postId)}`);
-        } catch (e) {
-          window.location.hash = `blog/${encodeURIComponent(postId)}`;
+      function updateHash(slug) {
+        if (slug) {
+          history.replaceState(null, '', '#' + encodeURIComponent(slug));
+        } else {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
         }
       }
 
-      renderVisualNav();
-      renderPost(postId);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /**
-     * Return to Home view
-     */
-    function navigateToHome(updateHash = true) {
-      state.currentView = 'home';
-      state.activePostId = null;
-
-      if (updateHash) {
-        try {
-          window.history.pushState({}, '', window.location.pathname + window.location.search);
-        } catch (e) {
-          window.location.hash = '';
-        }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
       }
 
-      renderVisualNav();
-      renderHome();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    /**
-     * Handle browser back/forward buttons & direct URL hashes
-     */
-    function syncRouteFromHash() {
-      const hash = window.location.hash || '';
-      if (hash.startsWith('#blog/')) {
-        const slug = decodeURIComponent(hash.replace('#blog/', ''));
-        const exists = posts.some((p) => p.id === slug);
-        if (exists) {
-          openBlog(slug, false);
-          return;
-        }
-      }
-      navigateToHome(false);
-    }
-
-    /**
-     * Update reading progress indicator on scroll
-     */
-    function updateReadingProgress() {
-      const progressBar = document.getElementById('reading-progress');
-      if (!progressBar) return;
-
-      if (state.currentView !== 'post') {
-        progressBar.style.transform = 'scaleX(0)';
-        return;
+      function updateProgressBar() {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+        progressBar.style.width = Math.min(100, Math.max(0, progress)) + '%';
       }
 
-      const scrollTop = window.scrollY || document.documentElement.scrollTop;
-      const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const progress = docHeight > 0 ? Math.min(Math.max(scrollTop / docHeight, 0), 1) : 0;
-      progressBar.style.transform = `scaleX(${progress})`;
-    }
+      siteTitleBtn.addEventListener('click', renderHome);
+      allBlogsBtn.addEventListener('click', renderHome);
+      window.addEventListener('scroll', updateProgressBar, { passive: true });
 
-    // Initialize application
-    window.addEventListener('scroll', updateReadingProgress, { passive: true });
-    window.addEventListener('popstate', syncRouteFromHash);
-    window.addEventListener('hashchange', syncRouteFromHash);
-
-    document.addEventListener('DOMContentLoaded', () => {
-      syncRouteFromHash();
-    });
+      // Support direct links to a specific blog via URL hash
+      const initialHash = decodeURIComponent(window.location.hash.replace(/^#/, ''));
+      if (initialHash && posts.some((p) => p.id === initialHash)) {
+        openPost(initialHash);
+      } else {
+        renderHome();
+      }
+    })();
   </script>
 </body>
 </html>
