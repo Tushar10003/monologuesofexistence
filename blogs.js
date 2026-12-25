@@ -1,6 +1,6 @@
 window.BLOG_POSTS = [
   {
-    "id": "2026-12-08-topic-one",
+    "id": "Wrong Degree Right Career Why India Needs to Let Us Switch",
     "title": "Wrong Degree, Right Career: Why India Needs to Let Us Switch",
     "subtitle": "Your degree shouldn't decide your whole life. Here's why India needs to let people switch fields freely, and why companies and professors must build one trusted learning path that gets us hired.",
     "date": "January 8, 2026",
